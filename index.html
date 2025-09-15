@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake 🐍</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Snake <span class="muted">— Eat the apples, grow the snake!</span></h1>
+
+    <section class="hud">
+      <div>Score: <span id="score">0</span></div>
+      <div>High Score: <span id="high">0</span></div>
+      <div>Speed: <span id="speedLabel">Normal</span></div>
+    </section>
+
+    <canvas id="board" width="440" height="440" aria-label="Snake game board"></canvas>
+
+    <section class="controls">
+      <button id="btnStart" class="primary">Start</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnRestart">Restart</button>
+
+      <div class="speed">
+        <label>
+          <input type="radio" name="speed" value="slow" />
+          Slow
+        </label>
+        <label>
+          <input type="radio" name="speed" value="normal" checked />
+          Normal
+        </label>
+        <label>
+          <input type="radio" name="speed" value="fast" />
+          Fast
+        </label>
+      </div>
+    </section>
+
+    <section class="touch">
+      <div class="pad">
+        <button data-dir="up">▲</button>
+        <div class="row">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <details class="help">
+      <summary>How to play</summary>
+      <ul>
+        <li>Use Arrow keys / WASD (or touch controls) to move.</li>
+        <li>Eat apples (🧿) to grow and score.</li>
+        <li>Don’t hit the walls or your own body.</li>
+        <li>Press <kbd>P</kbd> to pause/resume, <kbd>R</kbd> to restart.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

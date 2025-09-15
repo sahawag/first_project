@@ -1,0 +1,109 @@
+:root{
+  --bg: #0f172a;          /* slate-900 */
+  --panel: #111827;       /* gray-900 */
+  --ink: #e5e7eb;         /* gray-200 */
+  --muted: #94a3b8;       /* slate-400 */
+  --accent: #22c55e;      /* green-500 */
+  --accent-2:#f97316;     /* orange-500 */
+  --danger: #ef4444;      /* red-500 */
+}
+
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 800px at 50% -10%, #7f9b83, #819e7a 60%, #96ab96);
+  color: var(--ink);
+  min-height: 100svh;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.wrap{
+  width: min(720px, 94vw);
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+}
+
+h1{
+  margin: 0 0 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.muted{ color: var(--muted); font-weight: 500; font-size: 0.6em; }
+
+.hud{
+  display:flex; gap: 16px; flex-wrap: wrap;
+  align-items: center; margin-bottom: 12px;
+}
+.hud > div{
+  background: var(--panel);
+  padding: 8px 12px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+canvas#board{
+  display:block;
+  width: min(92vw, 440px);
+  height: min(92vw, 440px);
+  margin: 8px auto 14px;
+  background: #0b1220;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.controls{
+  display:flex; gap: 10px; flex-wrap: wrap;
+  align-items:center; justify-content:center;
+  margin-bottom: 8px;
+}
+
+button{
+  cursor: pointer;
+  padding: 10px 14px;
+  background: #131c2e;
+  color: var(--ink);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+  transition: transform .05s ease, background .15s ease, box-shadow .15s ease;
+}
+button:hover{ background:#17233a; }
+button:active{ transform: translateY(1px); }
+button.primary{ background: linear-gradient(180deg, #1e293b, #0f172a); border-color: rgba(255,255,255,0.14); }
+
+.speed{
+  display:flex; gap:12px; align-items:center;
+  background: var(--panel); border-radius: 12px; padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.speed label{ display:flex; gap:6px; align-items:center; cursor:pointer; }
+
+.touch{ display:flex; justify-content:center; margin-top: 10px; }
+.pad{
+  display:grid; gap:6px; grid-template-rows: auto auto;
+  user-select:none;
+}
+.pad > button, .pad .row button{
+  width:64px; height:48px; font-size:18px;
+}
+.pad .row{ display:flex; gap:6px; justify-content:center; }
+@media (min-width: 700px){
+  .touch{ display:none; }
+}
+
+.help{
+  margin-top: 10px; color: var(--muted);
+}
+kbd{
+  background:#dce0da; color:#e5e7eb; padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.12);
+}
+
+/* Game colors (drawn in JS, kept here for reference)
+   Snake head: var(--accent-2)
+   Snake body: var(--accent)
+   Apple: var(--danger)
+*/
